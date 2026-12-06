@@ -185,6 +185,7 @@ $("btnStart").onclick=()=>{
   const n=$("nama").value.trim(),k=$("kelas").value.trim();
   if(!n||!k){$("err").textContent="Isi nama dan kelas terlebih dahulu.";return}
   S.name=n;S.cls=k;
+  for(let x=PG.length-1;x>0;x--){const y=Math.floor(Math.random()*(x+1));[PG[x],PG[y]]=[PG[y],PG[x]]}
   $("start").classList.add("hide");$("exam").classList.remove("hide");
   $("who").textContent=n+" · "+k;
   S.tm=setInterval(tick,1000);tick(true);render();
