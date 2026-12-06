@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ujian Online DKV Kelas XI</title>
+<style>
+:root{--bg:#05070d;--card:#0d1322;--card2:#131b30;--line:#22305a;--tx:#eef3ff;--mu:#93a2c8;--bl:#2f7bff;--neon:#4da3ff;--ok:#22c58b;--bad:#ff5d73;--warn:#ffb020}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#0f2a66 0,transparent 60%),var(--bg);color:var(--tx);min-height:100vh;line-height:1.55}
+.hide{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px;letter-spacing:-.02em}
+h2{margin:0 0 12px}
+.mu{color:var(--mu)}
+input,textarea,select{width:100%;background:#080d1a;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--neon);outline-offset:1px}
+textarea{min-height:200px;resize:vertical}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:12px;padding:11px 18px;transition:.2s}
+button:hover{border-color:var(--neon)}
+.pri{background:var(--bl);border-color:var(--bl);font-weight:600;box-shadow:0 0 22px #2f7bff55}
+.pri:hover{background:#4a8dff}
+#start{max-width:520px;margin:8vh auto 0}
+#start label{display:block;margin:16px 0 6px;font-size:.9rem;color:var(--mu)}
+#start .pri{width:100%;margin-top:22px;padding:14px;font-size:1.05rem}
+.top{position:sticky;top:0;z-index:5;background:#05070dee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+#timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--neon);text-shadow:0 0 14px #2f7bff88}
+#timer.warn{color:var(--warn);text-shadow:0 0 14px #ffb02088}
+#banner{background:#3a2a05;color:var(--warn);border:1px solid var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:9px 0;padding:14px;border-radius:14px}
+.opt b{min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0a1124;border:1px solid var(--line)}
+.opt.sel{border-color:var(--neon);background:#10204a;box-shadow:0 0 18px #2f7bff44}
+.opt.sel b{background:var(--bl);border-color:var(--bl)}
+.qtxt{font-size:1.2rem;margin:6px 0 14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
+.nums button{padding:8px 0;border-radius:10px}
+.nums .done{background:#123a73;border-color:var(--bl)}
+.nums .cur{outline:2px solid var(--neon)}
+.sep{grid-column:1/-1;color:var(--mu);font-size:.85rem;margin-top:6px}
+.leg{font-size:.8rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat span{display:block;font-size:.8rem;color:var(--mu)}
+.stat b{font-size:1.6rem}
+.final{border-color:var(--neon);box-shadow:0 0 24px #2f7bff55}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:var(--card2)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;border:1px solid}
+.ans{white-space:pre-wrap;background:#080d1a;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.key{border-left:3px solid var(--bl);padding-left:12px;margin:8px 0}
+.gr{display:flex;align-items:center;gap:10px;margin-top:8px}
+.gr select{width:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pm{display:none}
+@media print{
+ body{background:#fff;color:#000}.card,.item,.stat{background:#fff!important;color:#000;border-color:#999;box-shadow:none}
+ .mu,.key{color:#333}.noprint,.top{display:none!important}.pm{display:block;margin-bottom:10px}
+ select{border:none;appearance:none;background:#fff;color:#000;width:auto}.ans{background:#fff;border-color:#999;color:#000}
+ .item{break-inside:avoid}.ok{color:#066}.bad{color:#a00}
+}
+</style>
+</head>
+<body>
+
+<section id="start" class="card">
+  <h1>UJIAN ONLINE DKV KELAS XI</h1>
+  <p class="mu">40 soal pilihan ganda dan 5 soal uraian. Waktu 90 menit, dimulai saat kamu menekan tombol di bawah.</p>
+  <label for="nama">Nama peserta</label>
+  <input id="nama" autocomplete="off" placeholder="Nama lengkap">
+  <label for="kelas">Kelas</label>
+  <input id="kelas" autocomplete="off" placeholder="Contoh: XI DKV 1">
+  <div id="err" class="bad" style="margin-top:10px"></div>
+  <button class="pri" id="btnStart">MULAI UJIAN</button>
+</section>
+
+<section id="exam" class="hide">
+  <div class="top"><div class="wrap">
+    <div><b id="who"></b><div class="mu" id="prog"></div></div>
+    <div id="timer">90:00</div>
+    <button class="pri" id="btnFinish">Kumpulkan ujian</button>
+  </div></div>
+  <div class="wrap">
+    <div id="banner" class="hide">Waktu tersisa 10 menit. Periksa kembali jawabanmu.</div>
+    <div class="grid">
+      <div class="card" id="qbox"></div>
+      <div class="card">
+        <h2 style="font-size:1.1rem">Navigasi soal</h2>
+        <div class="nums" id="nums"></div>
+        <div class="leg">Biru: sudah dijawab. Gelap: belum dijawab. Garis terang: soal aktif.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="hide"><div class="wrap">
+  <div class="card">
+    <div class="pm"><b>Hasil Ujian Online DKV Kelas XI</b></div>
+    <h1 style="font-size:2rem">Hasil ujian</h1>
+    <div id="rinfo" class="mu"></div>
+    <div class="stats" id="stats"></div>
+    <div class="row noprint"><button class="pri" onclick="window.print()">Cetak hasil</button></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Pemeriksaan pilihan ganda</h2>
+    <div id="pgList"></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Pemeriksaan uraian (input nilai guru 0–4)</h2>
+    <div id="esList"></div>
+  </div>
+</div></section>
+
+<script>
+const PG=[
+["Fungsi utama Canva dalam DKV adalah…",["Mengolah kode program","Membuat desain visual dengan alat dan templat","Mengukur suhu","Mengedit audio saja"],1,"Canva menyediakan alat desain visual dan template untuk berbagai media."],
+["Fitur untuk menghasilkan banyak desain dari data tabel disebut…",["Crop","Autofill / Buat Banyak","Transparency","Alignment"],1,"Autofill/Buat Banyak menghubungkan data tabel ke desain untuk menghasilkan variasi."],
+["Format yang lazim dipilih untuk desain cetak berkualitas adalah…",["PDF Print","TXT","MP3","GIF"],0,"PDF Print cocok untuk menyiapkan desain cetak."],
+["Kelebihan Canva adalah…",["Harus menggambar semua dari nol","Tersedia template siap pakai yang dapat disesuaikan","Hanya berjalan tanpa internet","Tidak bisa menambah foto"],1,"Template memudahkan proses desain dan dapat diedit."],
+["Rancangan desain siap pakai disebut…",["Layer","Template","Pixel","Noise"],1,"Template adalah kerangka desain siap pakai."],
+["Panel menu di sisi kiri layar Canva disebut…",["Side Panel","Shutter","Viewfinder","Canvas print"],0,"Side Panel memuat akses ke berbagai menu dan alat."],
+["Shortcut duplikasi elemen terpilih adalah…",["Ctrl + D","Ctrl + P","Ctrl + Z","Ctrl + S"],0,"Ctrl+D menduplikasi elemen terpilih."],
+["Fungsi Crop adalah…",["Mengubah warna huruf","Memotong bagian tepi gambar","Menambah data otomatis","Mengatur ISO"],1,"Crop membatasi/memotong bagian gambar."],
+["Fitur membuat objek agak tembus pandang adalah…",["Transparency","Proportion","Autofill","Rule of Thirds"],0,"Transparency mengatur opasitas objek."],
+["Menu memasukkan gambar dari komputer adalah…",["Uploads","Rhythm","Aperture","White Balance"],0,"Uploads digunakan untuk memasukkan aset lokal."],
+["Desain yang bobot visualnya stabil menerapkan…",["Balance","Noise","Crop","ISO"],0,"Balance menyeimbangkan bobot elemen."],
+["Prinsip yang membuat audiens pertama melihat judul utama adalah…",["Proximity","Emphasis","Texture","Space"],1,"Emphasis/focal point mengarahkan perhatian ke elemen penting."],
+["Elemen yang terasa harmonis sebagai satu kesatuan menerapkan…",["Unity","Noise","Crop","Aperture"],0,"Unity menyatukan seluruh bagian desain."],
+["Perbedaan jelas antara judul dan latar membantu menerapkan…",["Contrast","Proportion","Form","ISO"],0,"Kontras memperjelas perbedaan dan keterbacaan."],
+["Pengulangan bentuk yang menciptakan alur visual disebut…",["Rhythm","Crop","Value","Mirror Box"],0,"Rhythm membentuk alur melalui pengulangan/variasi."],
+["Keserasian ukuran antarjudul, gambar, dan teks adalah…",["Proportion","Noise","Uploads","Aperture"],0,"Proporsi menjaga ukuran elemen saling sesuai."],
+["Informasi terkait diletakkan berdekatan, prinsipnya…",["Proximity","ISO","Texture","Form"],0,"Proximity mengelompokkan informasi yang berhubungan."],
+["Menyusun elemen agar sejajar menerapkan…",["Alignment","Bokeh","Autofill","Value"],0,"Alignment membuat tata letak teratur dan rapi."],
+["Penggunaan font dan warna secara konsisten merupakan…",["Repetition","Noise","Crop","Slow shutter"],0,"Repetition memperkuat konsistensi dan identitas."],
+["Area kosong yang membantu desain tidak sesak disebut…",["White space","Aperture","Mirror box","Shape"],0,"White space memberi ruang napas dan membantu fokus."],
+["Unsur visual paling dasar adalah…",["Titik","Poster","Kamera","Template"],0,"Titik merupakan unsur paling sederhana."],
+["Gabungan titik memanjang membentuk…",["Garis","ISO","Form","Unity"],0,"Garis terbentuk dari titik-titik yang memanjang."],
+["Bidang datar yang memiliki panjang dan lebar disebut…",["Shape","Noise","Shutter","Rhythm"],0,"Shape adalah bentuk dua dimensi."],
+["Unsur yang kuat membangun emosi dan identitas merek adalah…",["Warna","Ctrl+D","Mirror box","Crop"],0,"Warna berpengaruh pada perhatian, suasana, dan identitas."],
+["Kesan permukaan kasar atau halus disebut…",["Tekstur","Aperture","Alignment","Exposure"],0,"Tekstur menyampaikan kesan nilai raba."],
+["Pengaturan area untuk mencegah desain penuh sesak adalah…",["Space","Noise","ISO","Autofill"],0,"Space mengatur area objek dan ruang kosong."],
+["Tingkat terang-gelap warna disebut…",["Value","Shape","Crop","Proximity"],0,"Value mengacu pada kecerahan atau kegelapan."],
+["Seni memilih dan mengatur huruf disebut…",["Tipografi","Balance","Form","Shutter"],0,"Tipografi menata huruf agar terbaca dan estetis."],
+["Bentuk yang memiliki volume atau kesan ketebalan disebut…",["Form","Shape","Line","White space"],0,"Form mengarah pada bentuk tiga dimensi, sedangkan shape dua dimensi."],
+["Perbedaan unsur dan prinsip desain yang tepat adalah…",["Unsur adalah komponen; prinsip adalah kaidah penyusunan","Keduanya sama persis","Prinsip hanya warna","Unsur hanya fotografi"],0,"Unsur adalah bahan visual, prinsip adalah cara mengaturnya."],
+["Aperture berfungsi terutama untuk…",["Mengatur bukaan dan cahaya yang masuk ke sensor melalui lensa","Mengubah ukuran kertas","Menghapus noise","Mengatur komposisi 9 kotak"],0,"Diafragma mengubah ukuran bukaan lensa dan jumlah cahaya."],
+["Untuk membuat air tampak lembut mengalir, gunakan…",["Shutter speed lambat","Shutter speed sangat cepat","ISO selalu 10000","Aperture saja tanpa rana"],0,"Rana lambat merekam gerakan air sebagai jejak yang halus; perlu stabilisasi."],
+["ISO terlalu tinggi dapat menyebabkan…",["Noise/bintik digital","Hilangnya semua warna","Lensa berubah","Komposisi simetris"],0,"ISO tinggi dapat menambah noise pada gambar."],
+["Kamera dengan cermin pemantul menuju viewfinder optik adalah…",["DSLR","Mirrorless","Point and Shoot","Webcam"],0,"DSLR memakai sistem cermin dan viewfinder optik."],
+["Perbedaan utama mirrorless dari DSLR adalah…",["Mirrorless tidak memakai sistem cermin/mirror box","Mirrorless selalu memakai film","DSLR tidak memiliki sensor","Mirrorless tidak bisa memotret"],0,"Mirrorless menghilangkan mekanisme cermin DSLR."],
+["Pembagian foto menjadi sembilan kotak disebut…",["Rule of Thirds","Bokeh","Autofill","Deep focus"],0,"Grid 3×3 membantu penempatan subjek dan titik fokus."],
+["Bukaan f/2.8 untuk potret umumnya membantu…",["Latar lebih buram dan subjek menonjol","Semua bidang selalu tajam","Menghilangkan cahaya","Membuat ISO nol"],0,"f/2.8 adalah bukaan besar yang cenderung mempersempit depth of field."],
+["Untuk menyeimbangkan ambient light tanpa banyak mengubah efek flash studio, pengaturan yang paling relevan adalah…",["Shutter speed dalam batas sinkronisasi flash","Mengubah warna poster","Crop foto","Rule of Thirds"],0,"Shutter speed memengaruhi ambient; efek flash relatif stabil selama sinkronisasi tepat."],
+["Kamera ringkas dengan lensa permanen untuk dokumentasi kasual disebut…",["Point and Shoot","DSLR medium format","Mirror box","Studio strobe"],0,"Point and Shoot dirancang ringkas dan praktis."],
+["Untuk memperluas ruang tajam foto produk, pilih…",["Aperture kecil / angka f besar","Aperture besar f/1.4 saja","ISO tertinggi","Shutter lambat saja"],0,"Bukaan kecil seperti f/8 atau f/11 memperluas depth of field, dengan pencahayaan disesuaikan."]
+];
+const ES=[
+["Jelaskan fungsi utama garis dalam DKV dan berikan contoh bagaimana jenis garis menciptakan kesan emosional atau arah pandangan.",
+"Garis berfungsi membatasi bentuk, membagi area, menghubungkan elemen, membentuk pola, menunjukkan arah, dan mengarahkan pandangan. Contoh: garis horizontal memberi kesan tenang; vertikal memberi kesan kokoh/tegas; diagonal memberi kesan gerak/dinamis; garis lengkung terasa lembut; zigzag terasa energik atau tegang.",
+"Jawaban mencakup fungsi garis, beberapa jenis garis, serta contoh kesan atau arah visual."],
+["Bandingkan keseimbangan simetris dan asimetris dalam desain grafis.",
+"Simetris: elemen kiri dan kanan atau atas dan bawah disusun mirip terhadap sumbu, sehingga terasa formal, stabil, dan teratur. Asimetris: elemen berbeda ukuran, bentuk, atau posisi tetapi bobot visualnya tetap seimbang, sehingga terasa dinamis dan tidak kaku.",
+"Tekankan bahwa asimetris bukan berarti tidak seimbang; bobot visual tetap perlu diatur."],
+["Jelaskan pengertian aperture, fungsi mekanis, dan pengaruhnya terhadap cahaya serta depth of field.",
+"Aperture adalah bukaan diafragma di lensa. Bukaan besar (angka f kecil seperti f/2.8) memasukkan lebih banyak cahaya dan cenderung menghasilkan depth of field sempit/latar buram. Bukaan kecil (angka f besar seperti f/11) memasukkan lebih sedikit cahaya dan cenderung memperluas area yang tampak tajam. Pengaturan shutter speed atau ISO dapat membantu menyeimbangkan eksposur.",
+"Jawaban harus menyebut mekanisme bukaan, hubungan f-number dengan cahaya, dan pengaruh terhadap ruang tajam."],
+["Dalam poster kegiatan sekolah, uraikan fungsi 6 unsur desain: garis, bentuk, warna, tekstur, ruang, dan ukuran; jelaskan keterkaitannya.",
+"Garis memisahkan bagian atau mengarahkan mata; bentuk menjadi ikon/ilustrasi; warna membangun suasana dan menarik perhatian; tekstur memberi karakter permukaan; ruang memberi jarak dan mencegah sesak; ukuran membentuk hierarki (judul besar, detail lebih kecil). Unsur tersebut harus bekerja bersama: warna dan ukuran menonjolkan judul, garis/shape membantu struktur, tekstur tidak mengganggu tulisan, dan ruang menjaga keterbacaan.",
+"Berikan fungsi tiap unsur dan analisis bagaimana unsur saling mendukung pesan poster."],
+["Poster sekolah tampak kurang harmonis dan sulit dipahami. Evaluasi dengan menghubungkan 5 prinsip desain: keseimbangan, kesatuan, kontras, irama, dan penekanan.",
+"Perbaiki balance dengan menata bobot elemen; unity dengan menyamakan gaya ilustrasi, font, dan palet; contrast dengan membedakan teks dari latar; rhythm dengan mengulang elemen secara teratur; emphasis dengan menjadikan judul atau informasi utama paling menonjol. Hapus dekorasi yang tidak perlu, atur jarak, dan pastikan informasi penting mudah dibaca.",
+"Evaluasi masalah lalu berikan solusi berdasarkan kelima prinsip dan kaitkan dengan efektivitas pesan."]
+];
+const TOTAL=PG.length,L="ABCD",DUR=90*60;
+const S={name:"",cls:"",pg:Array(TOTAL).fill(null),es:Array(ES.length).fill(""),gr:Array(ES.length).fill(0),i:0,left:DUR,tm:null,warned:false,done:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const idx=()=>S.i; // 0..39 PG, 40..44 uraian
+
+$("btnStart").onclick=()=>{
+  const n=$("nama").value.trim(),k=$("kelas").value.trim();
+  if(!n||!k){$("err").textContent="Isi nama dan kelas terlebih dahulu.";return}
+  S.name=n;S.cls=k;
+  $("start").classList.add("hide");$("exam").classList.remove("hide");
+  $("who").textContent=n+" · "+k;
+  S.tm=setInterval(tick,1000);tick(true);render();
+};
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tick(init){
+  if(!init)S.left--;
+  $("timer").textContent=fmt(Math.max(S.left,0));
+  if(S.left<=600){$("timer").classList.add("warn");
+    if(!S.warned){S.warned=true;$("banner").classList.remove("hide");setTimeout(()=>$("banner").classList.add("hide"),15000)}}
+  if(S.left<=0){clearInterval(S.tm);finish(true)}
+}
+function render(){
+  const i=S.i,b=$("qbox");
+  if(i<TOTAL){
+    const q=PG[i];
+    b.innerHTML=`<div class="mu">Pilihan ganda · soal ${i+1} dari ${TOTAL}</div><div class="qtxt">${i+1}. ${esc(q[0])}</div>`+
+    q[1].map((o,j)=>`<button class="opt ${S.pg[i]===j?"sel":""}" data-j="${j}"><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")+nav();
+    b.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{S.pg[i]=+el.dataset.j;render()});
+  }else{
+    const e=i-TOTAL,q=ES[e];
+    b.innerHTML=`<div class="mu">Uraian · soal ${e+1} dari ${ES.length}</div><div class="qtxt">${e+1}. ${esc(q[0])}</div>
+    <textarea id="ta" placeholder="Tulis jawabanmu di sini...">${esc(S.es[e])}</textarea>`+nav();
+    $("ta").oninput=ev=>{S.es[e]=ev.target.value;paintNums()};
+  }
+  b.querySelector("#prev").onclick=()=>go(S.i-1);
+  b.querySelector("#next").onclick=()=>go(S.i+1);
+  paintNums();
+}
+function nav(){return `<div class="nav"><button id="prev" ${S.i===0?"disabled":""}>Sebelumnya</button><button id="next" class="pri" ${S.i===TOTAL+ES.length-1?"disabled":""}>Selanjutnya</button></div>`}
+function go(n){if(n>=0&&n<TOTAL+ES.length){S.i=n;render();window.scrollTo({top:0,behavior:"smooth"})}}
+function paintNums(){
+  let h="";
+  for(let i=0;i<TOTAL+ES.length;i++){
+    if(i===0)h+=`<div class="sep">Pilihan ganda</div>`;
+    if(i===TOTAL)h+=`<div class="sep">Uraian</div>`;
+    const d=i<TOTAL?S.pg[i]!==null:S.es[i-TOTAL].trim()!=="";
+    h+=`<button class="${d?"done":""} ${i===S.i?"cur":""}" data-i="${i}">${i<TOTAL?i+1:"U"+(i-TOTAL+1)}</button>`;
+  }
+  $("nums").innerHTML=h;
+  $("nums").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  const a=S.pg.filter(x=>x!==null).length,u=S.es.filter(x=>x.trim()).length;
+  $("prog").textContent=`PG terjawab ${a}/${TOTAL} · Uraian terisi ${u}/${ES.length}`;
+}
+$("btnFinish").onclick=()=>{
+  const un=S.pg.filter(x=>x===null).length;
+  if(confirm(un?`Masih ada ${un} soal PG belum dijawab. Kumpulkan sekarang?`:"Kumpulkan ujian sekarang? Jawaban tidak bisa diubah lagi."))finish(false);
+};
+function finish(auto){
+  if(S.done)return;S.done=true;clearInterval(S.tm);
+  if(auto)alert("Waktu habis. Jawaban dikumpulkan otomatis.");
+  $("exam").classList.add("hide");$("result").classList.remove("hide");
+  window.scrollTo(0,0);
+  $("rinfo").textContent=`${S.name} · ${S.cls} · ${new Date().toLocaleString("id-ID")}`;
+  $("pgList").innerHTML=PG.map((q,i)=>{
+    const a=S.pg[i],ok=a===q[2],st=a===null?["Belum dijawab","var(--warn)"]:ok?["Benar","var(--ok)"]:["Salah","var(--bad)"];
+    return `<div class="item"><span class="tag" style="color:${st[1]};border-color:${st[1]}">${st[0]}</span>
+    <div style="margin:8px 0"><b>${i+1}.</b> ${esc(q[0])}</div>
+    <div>Jawaban peserta: <b class="${ok?"ok":"bad"}">${a===null?"-":L[a]+". "+esc(q[1][a])}</b></div>
+    <div>Kunci: <b class="ok">${L[q[2]]}. ${esc(q[1][q[2]])}</b></div>
+    <div class="mu">Pembahasan: ${esc(q[3])}</div></div>`}).join("");
+  $("esList").innerHTML=ES.map((q,e)=>`<div class="item"><div><b>Soal ${e+1}.</b> ${esc(q[0])}</div>
+    <div class="mu" style="margin-top:8px">Jawaban peserta:</div><div class="ans">${S.es[e].trim()?esc(S.es[e]):"(tidak diisi)"}</div>
+    <div class="key"><b>Contoh jawaban:</b> ${esc(q[1])}</div>
+    <div class="key"><b>Pembahasan / poin penilaian:</b> ${esc(q[2])}</div>
+    <div class="gr"><label for="g${e}">Nilai guru (0–4):</label><select id="g${e}" data-e="${e}">${[0,1,2,3,4].map(n=>`<option>${n}</option>`).join("")}</select></div></div>`).join("");
+  document.querySelectorAll("#esList select").forEach(s=>s.onchange=()=>{S.gr[+s.dataset.e]=+s.value;stats()});
+  stats();
+}
+function predikat(n){return n>=90?"A (Sangat Baik)":n>=80?"B (Baik)":n>=70?"C (Cukup)":n>=60?"D (Kurang)":"E (Perlu Remedial)"}
+function stats(){
+  let b=0,s=0,u=0;
+  S.pg.forEach((a,i)=>{if(a===null)u++;else if(a===PG[i][2])b++;else s++});
+  const np=b*2,nu=S.gr.reduce((x,y)=>x+y,0),nf=np+nu;
+  const c=[["Jawaban benar",b],["Jawaban salah",s],["Belum dijawab",u],["Nilai PG (maks 80)",np],["Nilai uraian (maks 20)",nu],["Nilai akhir (maks 100)",nf],["Predikat",predikat(nf)]];
+  $("stats").innerHTML=c.map((x,k)=>`<div class="stat ${k===5?"final":""}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+}
+</script>
+</body>
+</html>
